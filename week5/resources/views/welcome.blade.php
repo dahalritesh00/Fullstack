@@ -3,12 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Fullstack Training</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Login</title>
 </head>
 <body>
-    <x-navbar />
+    <h1>Login</h1>
 
-    <h1>Fullstack Training</h1>
-    <p>Manage courses and students.</p>
+    <form method="POST" action="{{ route('login') }}">
+        @csrf
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="{{ old('email') }}" required>
+            @error('email')
+                <p class="error" style="color:red">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+            @error('password')
+                <p class="error" style="color:red">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <button type="submit" class="btn">Login</button>
+    </form>
 </body>
 </html>

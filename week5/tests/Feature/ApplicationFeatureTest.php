@@ -8,6 +8,21 @@ test('a guest is redirected from protected course routes', function () {
         ->assertRedirect(route('login'));
 });
 
+test('an admin can log in with the seeded credentials', function () {
+    $admin = User::factory()->create([
+        'email' => 'admin@example.com',
+        'password' => 'Admin@123',
+        'role' => 'admin',
+    ]);
+
+    $this->post(route('login'), [
+        'email' => 'admin@example.com',
+        'password' => 'Admin@123',
+    ])->assertRedirect('/courses');
+
+    $this->assertAuthenticatedAs($admin);
+});
+
 test('a user can register and create an owned course', function () {
     $this->post(route('register'), [
         'name' => 'Test User',
