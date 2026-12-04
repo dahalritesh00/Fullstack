@@ -1,0 +1,3 @@
+<div><label for="name">Name</label><input id="name" name="name" value="{{ old('name', $student->name ?? '') }}" required>@error('name') <p style="color:red">{{ $message }}</p> @enderror</div>
+<div><label for="email">Email</label><input id="email" name="email" type="email" value="{{ old('email', $student->email ?? '') }}" required>@error('email') <p style="color:red">{{ $message }}</p> @enderror</div>
+<div><label for="phone">Phone</label><input id="phone" name="phone" value="{{ old('phone', $student->phone ?? '') }}" required>@error('phone') <p style="color:red">{{ $message }}</p> @enderror</div>
