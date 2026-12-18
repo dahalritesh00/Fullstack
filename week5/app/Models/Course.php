@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Course extends Model
+{
+    // user_id is intentionally NOT fillable
+    protected $fillable = ['name', 'duration', 'fee', 'difficulty'];
+
+    protected function casts(): array
+    {
+        return [
+            'fee' => 'decimal:2',
+        ];
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+}
