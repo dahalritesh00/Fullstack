@@ -1,13 +1,12 @@
-<!DOCTYPE html>
-<html>
-<head><title>Edit Course</title></head>
-<body>
-<h1>Edit Course</h1>
-<form action="/courses/{{ $course->id }}" method="POST">
-    @method('PUT')
-    @include('course._form')
-    <button type="submit">Update Course</button>
-</form>
-<br><a href="/courses">Back to Courses</a>
-</body>
-</html>
+<x-layouts.app title="Edit Course">
+    <h1>Edit Course</h1>
+
+    <form action="{{ route('courses.update', $course) }}" method="POST">
+        @csrf
+        @method('PUT')
+        <x-courses.form :course="$course" />
+        <button type="submit" class="btn">Update Course</button>
+    </form>
+
+    <a href="{{ route('courses.index') }}">Back to Courses</a>
+</x-layouts.app>
