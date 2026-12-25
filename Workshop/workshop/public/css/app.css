@@ -40,11 +40,14 @@ th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
 .form-group input[type="text"],
 .form-group input[type="email"],
 .form-group input[type="date"],
+.form-group input[type="search"],
 .form-group input[type="number"],
 .form-group select,
 .form-group textarea { width: 100%; max-width: 400px; padding: 6px; }
 .form-group.checkbox label { display: inline; }
 
 .error { color: #c5221f; font-size: 14px; margin: 4px 0 0; }
+.pagination-controls { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .inline-form { display: inline; }
 .nav-form { display: inline; margin-left: 20px; }
